@@ -41,7 +41,10 @@ pipeline {
         
                     sleep 10
         
-                    .venv/bin/python selenium_tests/*.py
+                    for test in selenium_tests/*.py; do
+                        echo "Running $test"
+                        .venv/bin/python "$test"
+                    done
                 '''
             }
         }
